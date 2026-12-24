@@ -45,7 +45,7 @@ jobs:
           cp prices.txt site/
           echo '<!doctype html><meta charset="utf-8"><title>Candy Casino Market</title><h1>Bonbon Bank</h1><p>Daily fictional stock prices in gumdrops.</p><a href="prices.txt">View the 30-day price feed</a>' >site/index.html
           echo "publish=yes" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.feed.outputs.publish == 'yes'
         with:
           path: site
@@ -64,4 +64,4 @@ jobs:
     steps:
       - name: Publish prices
         id: pages
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
